@@ -1,0 +1,37 @@
+{
+  "schema": "project-export/2026.01",
+  "workflow_schema": "workflow.json/2026.01",
+  "project_hashid": "proj_demo123",
+  "exported_at": "2026-12-20T10:15:00Z",
+  "truncated": false,
+  "truncated_reason": null,
+  "limits": {
+    "max_workflows": 500,
+    "max_bytes": 268435456
+  },
+  "workflows": [
+    {
+      "hashid": "p_stripeCrm01",
+      "name": "Stripe Invoice to HubSpot & Slack",
+      "path": "webhook-stripe-crm.json",
+      "status": "exported",
+      "warnings": [
+        "OAuth credentials and Data Store contents are excluded from export."
+      ]
+    },
+    {
+      "hashid": "p_cronSync02",
+      "name": "Hourly Order Sync Pipeline",
+      "path": "cron-sync-pipeline.json",
+      "status": "exported",
+      "warnings": []
+    },
+    {
+      "hashid": "p_draftUnused",
+      "name": "Old Draft Experiment",
+      "path": "draft-experiment.json",
+      "status": "skipped_never_deployed",
+      "warnings": []
+    }
+  ]
+}

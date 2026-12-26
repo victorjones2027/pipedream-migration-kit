@@ -1,0 +1,33 @@
+{
+  "name": "pipedream-migration-kit",
+  "version": "1.0.0",
+  "description": "Zero-dependency Node 22 TypeScript toolkit to audit Pipedream Workflow JSON exports and generate n8n & Cloudflare Workers migration skeletons.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "bin": {
+    "pd-migrate": "./src/cli.ts"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "audit:example": "node src/cli.ts audit --input examples/webhook-stripe-crm.json --format markdown",
+    "migrate:example": "node src/cli.ts migrate --input examples/webhook-stripe-crm.json --out out/example-webhook",
+    "migrate:manifest": "node src/cli.ts migrate --input examples --out out/example-project"
+  },
+  "keywords": [
+    "pipedream",
+    "migration",
+    "n8n",
+    "cloudflare-workers",
+    "workflow-audit",
+    "typescript",
+    "zero-dependency"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/victorjones2027/pipedream-migration-kit.git"
+  },
+  "author": "Victor Jones <victorjones2027@gmail.com>"
+}

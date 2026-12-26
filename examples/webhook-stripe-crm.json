@@ -1,0 +1,78 @@
+{
+  "schema": "workflow.json/2026.01",
+  "id": "p_stripeCrm01",
+  "name": "Stripe Invoice to HubSpot & Slack",
+  "description": "Synthetic sample export modeling a typical SaaS billing webhook automation.",
+  "inactive": false,
+  "settings": {
+    "auto_deploy": true,
+    "error_notification": true
+  },
+  "triggers": [
+    {
+      "id": "hi_demo001",
+      "name": "stripe_webhook",
+      "type": "http",
+      "props": {
+        "http_method": "POST",
+        "custom_response": true
+      }
+    }
+  ],
+  "steps": [
+    {
+      "name": "verify_and_dedupe",
+      "type": "CodeCell",
+      "lang": "nodejs20.x",
+      "code": "export default defineComponent({\n  async run({ steps, $ }) {\n    const secret = process.env.STRIPE_WEBHOOK_SECRET;\n    const event = steps.trigger.event.body;\n    const seen = await this.dedupeStore.get(event.id);\n    if (seen) {\n      return $.flow.exit('Duplicate webhook ignored');\n    }\n    await this.dedupeStore.set(event.id, '1');\n    if (!event.customer_email) {\n      return $.respond({ status: 400, body: { ok: false } });\n    }\n    await fetch('https://hooks.billing-internal.test/audit', { method: 'POST' });\n    return { email: event.customer_email, amount: event.amount_paid, hasSecret: Boolean(secret) };\n  }\n});",
+      "props": {
+        "dedupeStore": {
+          "storeId": "ds_dedupeDemo1"
+        }
+      }
+    },
+    {
+      "name": "upsert_hubspot_contact",
+      "type": "action",
+      "uses": {
+        "registry": "pipedream",
+        "key": "hubspot-create-or-update-contact",
+        "version": "1.2.0"
+      },
+      "props": {
+        "hubspot": {
+          "authProvisionId": "apn_hubspotDemo"
+        },
+        "email": "{{steps.verify_and_dedupe.$return_value.email}}"
+      }
+    },
+    {
+      "name": "notify_ops_http",
+      "type": "action",
+      "uses": "http-send_http_request@1.1.0",
+      "props": {
+        "httpRequest": {
+          "method": "POST",
+          "url": "https://api.acme-ops.test/v1/invoice-alert",
+          "headers": {
+            "Authorization": "<redacted>",
+            "Content-Type": "application/json"
+          },
+          "body": "{{steps.verify_and_dedupe.$return_value}}"
+        }
+      }
+    },
+    {
+      "name": "send_slack_alert",
+      "type": "action",
+      "uses": "slack-send-message@2.4.0",
+      "props": {
+        "slack": {
+          "authProvisionId": "apn_slackDemo"
+        },
+        "channel": "#billing-alerts",
+        "text": "Invoice paid by {{steps.verify_and_dedupe.$return_value.email}}"
+      }
+    }
+  ]
+}

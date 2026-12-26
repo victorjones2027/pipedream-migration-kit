@@ -1,0 +1,55 @@
+{
+  "schema": "workflow.json/2026.01",
+  "id": "p_cronSync02",
+  "name": "Hourly Order Sync Pipeline",
+  "description": "Synthetic sample export with timer trigger, Python transform, File Store, and deployment branch.",
+  "inactive": false,
+  "triggers": [
+    {
+      "id": "ti_demo002",
+      "name": "hourly_schedule",
+      "type": "timer",
+      "props": {
+        "cron": "0 * * * *",
+        "timezone": "UTC"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "name": "fetch_orders",
+      "type": "CodeCell",
+      "lang": "nodejs20.x",
+      "code": "export default defineComponent({\n  async run({ $ }) {\n    const apiUrl = process.env.SHOPIFY_ORDERS_URL;\n    const cursor = await this.syncCursor.get('last_order_id');\n    const res = await fetch(`${apiUrl}?since_id=${cursor || 0}`);\n    const data = await res.json();\n    await $.files.open('orders-snapshot.json').fromString(JSON.stringify(data));\n    return data;\n  }\n});",
+      "props": {
+        "syncCursor": {
+          "storeId": "ds_cursorDemo2"
+        }
+      }
+    },
+    {
+      "name": "normalize_python",
+      "type": "CodeCell",
+      "lang": "python3.12",
+      "code": "import os\n\ndef handler(pd):\n    region = os.environ.get('DEFAULT_REGION', 'US')\n    orders = pd.steps['fetch_orders']['$return_value']\n    return {'region': region, 'count': len(orders) if isinstance(orders, list) else 0}\n",
+      "props": {}
+    }
+  ],
+  "deployments": {
+    "branch_high_value": {
+      "steps": [
+        {
+          "name": "send_high_value_email",
+          "type": "action",
+          "uses": "sendgrid-send-email@1.0.5",
+          "props": {
+            "sendgrid": {
+              "authProvisionId": "apn_sendgridDemo"
+            },
+            "subject": "High-value order detected"
+          }
+        }
+      ]
+    }
+  }
+}
