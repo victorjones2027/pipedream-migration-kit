@@ -88,15 +88,17 @@ Every test run checks:
 
 Short on engineering time before the **April 30, 2027** export/deletion cutoff? I offer fixed-price, **100% async** migrations (zero meetings / zero calls):
 
-| Package | Scope | Fixed Price |
-| --- | --- | --- |
-| **Starter Migration** | 1–2 lightweight stateless HTTP/Cron + JS workflows -> n8n JSON or Cloudflare Worker | **$150–$190** |
-| **Standard Migration** | Workflows with OAuth re-binding instructions, env mapping, HTTP/app action swaps, or single KV store | **$220–$320** |
-| **Complex Multi-Step** | Stateful Data Stores (KV/D1), File Store (R2), Python ports, control-flow branches, multi-workflow bundle | **$350–$400** |
+| Package | Scope | Fixed Price | Checkout |
+| --- | --- | --- | --- |
+| **Production Setup Pack & Priority Support** | Deployment checklist, config review & same-day async Q&A | **$49** | [Pay via Creem →](https://www.creem.io/product/prod_wruZuMHHoLCgZgMmSAb58) |
+| **Done-For-You Migration Sprint (Async PR)** | Adapter wiring, automated tests & rollback runbook (72h) | **$149** | [Pay via Creem →](https://www.creem.io/product/prod_5aRRJnZCU4jIUqDwNRQKH) |
+| **Starter Migration** | 1–2 lightweight stateless HTTP/Cron + JS workflows -> n8n JSON or Cloudflare Worker | **$150–$190** | Email invoice |
+| **Standard Migration** | Workflows with OAuth re-binding instructions, env mapping, HTTP/app action swaps, or single KV store | **$220–$320** | Email invoice |
+| **Complex Multi-Step** | Stateful Data Stores (KV/D1), File Store (R2), Python ports, control-flow branches, multi-workflow bundle | **$350–$400** | Email invoice |
 
 - **Deliverables:** Import-ready n8n JSON and/or deployable Cloudflare Workers TypeScript code (`wrangler.toml`, `.dev.vars.example`), step-by-step cutover & OAuth re-auth docs, plus **7-day post-delivery bugfix support**.
 - **Workflow:** Completely async via email — send your sanitized export JSON (remove any real keys first) or repository link and target platform (`n8n` or `Cloudflare Workers`).
-- **Payment (USD fiat only):** PayPal Invoice, Payoneer, or Upwork Direct Contracts.
+- **Payment (USD fiat only):** Creem Instant Checkout (cards / Apple Pay / Google Pay), PayPal Invoice, Payoneer, or Upwork Direct Contracts.
 - **Contact:** `victorjones2027@gmail.com`
 
 ## Security Guarantees
